@@ -1,7 +1,8 @@
-"""Thin MLflow wrapper so training works with tracking on (default) or off (tests / dry runs)."""
+"""Тонкая обёртка над MLflow: обучение работает как с включённым трекингом (по умолчанию), так и с выключенным (тесты и пробные запуски)."""
 from __future__ import annotations
 
 import contextlib
+import os
 from pathlib import Path
 from typing import Dict, Optional
 
@@ -23,6 +24,8 @@ class Tracker:
     def __init__(self, enabled: bool = True, uri: str = MLFLOW_TRACKING_URI, experiment: str = MLFLOW_EXPERIMENT):
         self.enabled = enabled
         if enabled:
+            # MLflow 3.x отказывается от локального файлового хранилища ./mlruns, если явно не разрешить
+            os.environ.setdefault("MLFLOW_ALLOW_FILE_STORE", "true")
             import mlflow
             self.mlflow = mlflow
             mlflow.set_tracking_uri(uri)

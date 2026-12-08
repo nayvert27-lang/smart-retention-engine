@@ -3,12 +3,15 @@ services:
     build: .
     ports: ["8000:8000"]
     environment:
-      # Optional: any OpenAI-compatible endpoint. Without a key the deterministic template generator is used.
+      # Необязательно: любой OpenAI-совместимый эндпоинт. Без ключа используется детерминированный генератор по шаблонам.
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
       LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
   mlflow:
     image: ghcr.io/mlflow/mlflow:latest
     command: mlflow ui --backend-store-uri /mlruns --host 0.0.0.0 --port 5000
-    ports: ["5000:5000"]
+    environment:
+      MLFLOW_ALLOW_FILE_STORE: "true"
+    # На macOS порт 5000 занят AirPlay: задайте MLFLOW_PORT=5001
+    ports: ["${MLFLOW_PORT:-5000}:5000"]
     volumes: ["./mlruns:/mlruns"]
