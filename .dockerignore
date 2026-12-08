@@ -1,0 +1,8 @@
+.venv
+mlruns
+data
+reports
+notebooks
+__pycache__
+*.pyc
+.pytest_cache
