@@ -1,0 +1,21 @@
+[pipeline] building SQL feature store with DuckDB
+[pipeline] data: {'n_customers': 50000, 'n_train': 35000, 'n_test': 15000, 'churn_rate_control': 0.35141490633718614, 'churn_rate_treated': 0.3008831794460056, 'ate_retention_pp': 5.0531726891180515}
+[pipeline] training NLP model on 22,054 reviews
+[nlp] epoch 1/3 loss=0.4276 (10s)
+[nlp] epoch 2/3 loss=0.1536 (19s)
+[nlp] epoch 3/3 loss=0.1507 (28s)
+[pipeline] nlp: {'category_accuracy': 0.9586609989373007, 'category_macro_f1': 0.9577880390672734, 'sentiment_accuracy': 0.9282678002125399, 'sentiment_macro_f1': 0.9009781949466508, 'n_train': 22054, 'n_val': 9410}
+[pipeline] churn CV (5-fold) on 17,563 control customers
+[pipeline] churn test: {'roc_auc': 0.7215257777306242, 'pr_auc': 0.5675672756043336, 'f1': 0.5895341802782819, 'base_rate': 0.35140162083167265} | sql-only AUC 0.6605
+[pipeline] uplift learner selection (val Qini AUC): {'t_learner': 0.0061747941325681665, 'x_learner': 0.0068880207321870834} -> x_learner
+[pipeline] uplift test metrics: {"t_learner": {"qini_auc": 0.009617160854027971, "uplift_at_30": 0.13287830159588376, "spearman_vs_true_ite": 0.5008291595414629}, "x_learner": {"qini_auc": 0.010454878150497225, "uplift_at_30": 0.14009846962207217, "spearman_vs_true_ite": 0.5576994315488862}, "churn_score_baseline": {"qini_auc": 0.006323626998850605, "uplift_at_30": 0.10952137080425928}, "oracle_reference": {"qini_auc": 0.01560663661774386, "uplift_at_30": 0.18445127642682269}, "selected_learner": "x_learner"}
+[pipeline] segments:
+                   n  share  mean_pred_uplift  observed_uplift  true_uplift_oracle  baseline_churn
+persuadable   4559.0  0.304             0.137            0.139               0.136           0.457
+sure_thing    6505.0  0.434             0.028            0.013               0.026           0.280
+lost_cause    1183.0  0.079             0.034            0.099               0.040           0.598
+sleeping_dog  2753.0  0.184            -0.031           -0.034              -0.018           0.223
+[pipeline] profit @30% budget: churn=$11,649, uplift=$13,329, random=$-4,267
+[pipeline] A/B: corr=0.503 variance reduction=25.3% p naive=0.0118 cuped=0.0023
+[pipeline] LLM judge: {'judge': 'rule_based', 'n_messages': 500, 'mean_relevance': 5.0, 'mean_tone': 5.0, 'mean_policy_compliance': 5.0, 'pass_rate': 1.0, 'policy_violation_rate': 0.0, 'generator_sources': {'template': 413, 'none': 87}}
+[pipeline] done in 61s
